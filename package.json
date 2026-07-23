@@ -1,0 +1,41 @@
+{
+  "name": "ocr-master-pro",
+  "productName": "OCR Master Pro",
+  "version": "1.0.0",
+  "description": "Professional fully-offline desktop OCR for Windows — Hindi + English, powered by Tesseract.",
+  "author": "OCR Master Pro",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "assets": "node scripts/fetch-offline-assets.mjs",
+    "assets:copy": "node scripts/fetch-offline-assets.mjs --copy-only",
+    "dev": "vite",
+    "build": "vite build",
+    "start": "electron .",
+    "keygen": "node scripts/generate-license.mjs",
+    "dist": "node scripts/fetch-offline-assets.mjs && vite build && electron-builder --win",
+    "dist:dir": "node scripts/fetch-offline-assets.mjs && vite build && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@zxing/library": "^0.21.3",
+    "docx": "^8.5.0",
+    "electron-updater": "^6.3.9",
+    "exceljs": "^4.4.0",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^0.451.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.6.82",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^5.1.1",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.2",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.8"
+  }
+}

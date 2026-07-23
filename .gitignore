@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+logs/
+*.log
+.DS_Store
+.env
+.env.*
+
+# Offline runtime assets fetched by `npm run assets` (bundled into the installer, not the repo)
+public/tesseract/
+public/tessdata/
+public/fonts/

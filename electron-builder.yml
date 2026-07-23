@@ -1,0 +1,36 @@
+appId: com.ocrmasterpro.desktop
+productName: OCR Master Pro
+copyright: Copyright © 2026 OCR Master Pro
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**
+  - electron/**
+  - package.json
+
+asarUnpack:
+  - "**/*.node"
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: "OCR-Master-Pro-Setup-${version}.exe"
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: OCR Master Pro
+  license: LICENSE.txt
+
+# Automatic updates: host the generated latest.yml + installer at this URL
+# (any static file server works). Change to your own domain before release.
+publish:
+  provider: generic
+  url: "https://updates.ocrmasterpro.example.com/win"
